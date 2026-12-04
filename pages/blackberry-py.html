@@ -25,6 +25,32 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
 
+    <!-- Structured data: lets search engines show the business name and address -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Blackberry Py Development",
+        "slogan": "Everybody should get a piece of the Py.",
+        "description": "A sliding-scale technology solutions and consulting firm.",
+        "url": "https://www.brooksjr.com/pages/blackberry-py.html",
+        "logo": "https://www.brooksjr.com/images/blackberry-py/mark.webp",
+        "image": "https://www.brooksjr.com/images/blackberry-py/social-card.png",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "271 W. Short St Ste 410 #3270",
+            "addressLocality": "Lexington",
+            "addressRegion": "KY",
+            "postalCode": "40507",
+            "addressCountry": "US"
+        },
+        "employee": [
+            { "@type": "Person", "name": "Terry A. Brooks, Jr.", "jobTitle": "Chief Social Technologist" },
+            { "@type": "Person", "name": "LaShawn Hardy", "jobTitle": "VP of Engagement & Operations" }
+        ]
+    }
+    </script>
+
     <script src="https://kit.fontawesome.com/58e27c88da.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -33,12 +59,11 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#151917">
-    <!-- Typography: the Blackberry Py brand uses system fonts (Georgia / Avenir Next / Menlo),
-         so no extra web fonts are needed. These links keep the shared site chrome consistent. -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Bricolage+Grotesque:wght@400;500;600;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    <!-- Local Stylesheets (Blackberry Py styles live in style.css, scoped to .bp-page,
-         because AJAX navigation only swaps page content, not <head> stylesheets) -->
+    <!-- Typography: Space Grotesk headings, matching the contact page -->
+    <!-- IDs match the headTags pattern in common.js so fonts are re-injected on AJAX navigation -->
+    <link id="google-fonts-bp-primary" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Bricolage+Grotesque:wght@400;500;600;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link id="google-fonts-bp-mono" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Local Stylesheets (Blackberry Py styles live in style.css, scoped to .bp-page) -->
     <link href="/style.css" rel="stylesheet">
     <link href="/css/mobile.css?v=1.0.7" rel="stylesheet" media="(max-width: 767px)">
 
@@ -86,13 +111,10 @@
                         <div id="hero-styles">
                             <div id="hero-caption" class="content-full-width parallax-scroll-caption text-align-center height-title">
                                 <div class="inner">
-                                    <div class="bp-hero-logo">
-                                        <img src="/images/blackberry-py/logo-stacked-dark.webp" width="1280" height="1336"
-                                             alt="Blackberry Py Development logo: a lattice pie woven from red snakes above the words Blackberry Py Development">
-                                    </div>
-                                    <h1 class="hero-title caption-timeline bp-hero-title"><span>Technology for the communities that need it most.</span></h1>
+                                    <img class="bp-hero-emblem" src="/images/blackberry-py/emblem.webp" width="480" height="478" alt="Blackberry Py Development emblem: a lattice pie woven from red snakes">
+                                    <h1 class="hero-title caption-timeline primary-font-title"><span>Blackberry Py</span></h1>
                                     <div class="hero-subtitle caption-timeline">
-                                    	<span>A sliding-scale technology solutions and consulting firm.</span>
+                                    	<span>Technology for the communities that need it most. <br class="destroy"> A sliding-scale technology solutions and consulting firm.</span>
                                     </div>
                                 </div>
                             </div>
@@ -109,7 +131,8 @@
                                 </div>
                                 <div class="hero-footer-right">
                                     <div id="info-text">
-                                        <span class="bp-label">Good tech, shared by the slice.</span>
+                                        <span class="ct-status-dot"></span>
+                                        <span class="ct-status-line">Good tech, shared by the slice</span>
                                     </div>
                                 </div>
                             </div>
@@ -123,199 +146,384 @@
                         <div id="main-page-content" class="content-max-width">
 
 
+                            <!-- Row: Marquee -->
+                            <div class="content-row full row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
+
+                                <div class="marquee-text-wrapper">
+                                    <h2 class="marquee-text fw big-title primary-font-title"><span class="clr-primary">Sliding-Scale Fees</span> &nbsp;·&nbsp; <span class="clr-secondary">Backend &amp; APIs</span> &nbsp;·&nbsp; <span class="clr-highlight">DevOps &amp; Cloud Costs</span> &nbsp;·&nbsp; <span class="clr-primary">Data &amp; Reporting</span> &nbsp;·&nbsp; <span class="clr-secondary">Community First</span> &nbsp;·&nbsp; <span class="clr-highlight">Documentation &amp; Training</span> &nbsp;·&nbsp;</h2>
+                                </div>
+
+                            </div>
+                            <!--/Row -->
+
+
                             <!-- Row: Positioning -->
                             <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
-                                <div class="bp-split">
-                                    <div class="bp-split-main">
-                                        <p class="bp-label bp-label-green">01 / Positioning</p>
-                                        <h2 class="bp-display">Engineering within reach.</h2>
-                                        <p class="bp-body">Groups doing essential community work often can’t pay market rates for engineering. Blackberry Py Development closes that gap by building software and systems at fees that reflect each organization’s resources.</p>
-                                        <p class="bp-body">We build software and systems for organizations doing essential work. We match the scope and fee to your resources, and leave your team with the documentation and training to run what we build.</p>
+
+                                <div class="bp-intro">
+                                    <div class="bp-intro-logo">
+                                        <img src="/images/blackberry-py/logo-stacked-dark.webp" width="1280" height="1336" loading="lazy"
+                                             alt="Blackberry Py Development logo: a lattice pie woven from red snakes above the words Blackberry Py Development">
                                     </div>
-                                    <aside class="bp-promise" aria-label="Our promise">
-                                        <p class="bp-label bp-label-red">The promise</p>
-                                        <p class="bp-promise-title">Your team can run what we build.</p>
-                                        <p class="bp-promise-text">We plan for documentation, training, and a clear handoff.</p>
-                                    </aside>
+                                    <div class="bp-intro-copy">
+                                        <h2 class="big-title primary-font-title">Engineering <span class="clr-primary">Within Reach</span></h2>
+                                        <p class="dd-text">Groups doing essential community work often can’t pay market rates for engineering. Blackberry Py Development closes that gap by building software and systems at fees that reflect each organization’s resources.</p>
+                                        <p class="bp-copy">We match the scope and fee to your resources, and leave your team with the documentation and training to run what we build.</p>
+                                        <span class="ct-detail-label">The promise</span>
+                                        <p class="ct-detail-value bp-promise">Your team can run what we build.</p>
+                                    </div>
                                 </div>
+
                             </div>
                             <!--/Row -->
 
 
-                            <!-- Row: Sliding Scale -->
+                            <!-- Row: Sliding Scale — Pinned -->
                             <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
-                                <p class="bp-label bp-label-green">02 / Sliding-scale fees</p>
-                                <h2 class="bp-display">How the sliding scale works.</h2>
-                                <p class="bp-body bp-lede">Cost shouldn’t decide who gets access to useful technology. Full-rate work funds the free and reduced-fee work.</p>
+                                <hr class="destroy">
+                                <hr class="destroy">
 
-                                <ol class="bp-tiers">
-                                    <li class="bp-tier">
-                                        <p class="bp-tier-num">01 / Community</p>
-                                        <h3 class="bp-tier-price">Free or pay what you can</h3>
-                                        <p>For grassroots groups, mutual aid networks, and volunteer-led projects. We agree on a useful first step that fits our available community hours.</p>
-                                    </li>
-                                    <li class="bp-tier">
-                                        <p class="bp-tier-num">02 / Nonprofit</p>
-                                        <h3 class="bp-tier-price">Based on your budget</h3>
-                                        <p>For nonprofits, schools, and education programs. We look at the project budget and funding restrictions together before quoting a fee.</p>
-                                    </li>
-                                    <li class="bp-tier">
-                                        <p class="bp-tier-num">03 / Small Business &amp; Social Enterprise</p>
-                                        <h3 class="bp-tier-price">Reduced rate</h3>
-                                        <p>For small businesses and social enterprises serving their communities. We narrow the scope to the work that makes the biggest difference first.</p>
-                                    </li>
-                                    <li class="bp-tier bp-tier-standard">
-                                        <p class="bp-tier-num">04 / Standard</p>
-                                        <h3 class="bp-tier-price">Full rate</h3>
-                                        <p>For organizations with an engineering budget. Your full-rate engagement helps fund free and reduced-fee work for other teams.</p>
-                                    </li>
-                                </ol>
+                                <div class="pinned-section">
+                                    <div class="pinned-element left">
+                                        <h2 class="big-title primary-font-title no-margins">
+                                            <span class="has-mask-fill">Sliding</span><br>
+                                            <span class="has-mask-fill">Scale</span>
+                                        </h2>
+                                    </div>
+
+                                    <div class="scrolling-element right">
+                                        <p class="bp-copy bp-section-lede">Cost shouldn’t decide who gets access to useful technology. Full-rate work funds the free and reduced-fee work.</p>
+
+                                        <dl class="accordion has-animation">
+
+                                            <dt>
+                                                <span class="link"><div>01 / Community</div></span>
+                                                <div class="acc-icon-wrap parallax-wrap">
+                                                    <div class="acc-button-icon parallax-element">
+                                                        <i class="fa fa-arrow-right"></i>
+                                                    </div>
+                                                </div>
+                                            </dt>
+                                            <dd class="accordion-content">
+                                                <span class="ct-detail-label">Fee</span>
+                                                <p class="ct-detail-value">Free or pay what you can</p>
+                                                <p class="dd-text">For grassroots groups, mutual aid networks, and volunteer-led projects. We agree on a useful first step that fits our available community hours.</p>
+                                            </dd>
+
+                                            <dt>
+                                                <span class="link"><div>02 / Nonprofit</div></span>
+                                                <div class="acc-icon-wrap parallax-wrap">
+                                                    <div class="acc-button-icon parallax-element">
+                                                        <i class="fa fa-arrow-right"></i>
+                                                    </div>
+                                                </div>
+                                            </dt>
+                                            <dd class="accordion-content">
+                                                <span class="ct-detail-label">Fee</span>
+                                                <p class="ct-detail-value">Based on your budget</p>
+                                                <p class="dd-text">For nonprofits, schools, and education programs. We look at the project budget and funding restrictions together before quoting a fee.</p>
+                                            </dd>
+
+                                            <dt>
+                                                <span class="link"><div>03 / Small Business &amp; Social Enterprise</div></span>
+                                                <div class="acc-icon-wrap parallax-wrap">
+                                                    <div class="acc-button-icon parallax-element">
+                                                        <i class="fa fa-arrow-right"></i>
+                                                    </div>
+                                                </div>
+                                            </dt>
+                                            <dd class="accordion-content">
+                                                <span class="ct-detail-label">Fee</span>
+                                                <p class="ct-detail-value">Reduced rate</p>
+                                                <p class="dd-text">For small businesses and social enterprises serving their communities. We narrow the scope to the work that makes the biggest difference first.</p>
+                                            </dd>
+
+                                            <dt>
+                                                <span class="link"><div>04 / Standard</div></span>
+                                                <div class="acc-icon-wrap parallax-wrap">
+                                                    <div class="acc-button-icon parallax-element">
+                                                        <i class="fa fa-arrow-right"></i>
+                                                    </div>
+                                                </div>
+                                            </dt>
+                                            <dd class="accordion-content">
+                                                <span class="ct-detail-label">Fee</span>
+                                                <p class="ct-detail-value">Full rate</p>
+                                                <p class="dd-text">For organizations with an engineering budget. Your full-rate engagement helps fund free and reduced-fee work for other teams.</p>
+                                            </dd>
+
+                                        </dl>
+                                    </div>
+                                </div>
+
+                                <hr class="destroy">
                             </div>
                             <!--/Row -->
 
 
-                            <!-- Row: Services -->
+                            <!-- Row: Services — Bigger Accordion -->
                             <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
-                                <p class="bp-label bp-label-green">03 / Services</p>
-                                <h2 class="bp-display">What we build.</h2>
 
-                                <ul class="bp-services">
-                                    <li>
-                                        <i class="fa-solid fa-plug" aria-hidden="true"></i>
-                                        <h3>Backend &amp; APIs</h3>
-                                        <p>Connect tools so staff can enter information once and use it wherever they work.</p>
+                                <h2 class="big-title primary-font-title bp-center-title">What We <span class="clr-primary">Build</span></h2>
+
+                                <dl class="accordion bigger-acc has-animation">
+
+                                    <dt>
+                                        <span class="link">
+                                            <div class="primary-font-title">Backend &amp; APIs</div>
+                                            <div class="ct-channel-meta">Integrations &nbsp;·&nbsp; Automation</div>
+                                        </span>
+                                        <div class="acc-icon-wrap parallax-wrap">
+                                            <div class="acc-button-icon parallax-element">
+                                                <i class="fa fa-arrow-right"></i>
+                                            </div>
+                                        </div>
+                                    </dt>
+                                    <dd class="accordion-content">
+                                        <p class="dd-text">Connect tools so staff can enter information once and use it wherever they work.</p>
+                                        <div class="ct-platform-tags">
+                                            <span>Python</span><span>REST APIs</span><span>Databases</span><span>Integrations</span>
+                                        </div>
+                                    </dd>
+
+                                    <dt>
+                                        <span class="link">
+                                            <div class="primary-font-title">Front-End Development</div>
+                                            <div class="ct-channel-meta">Accessible Interfaces &nbsp;·&nbsp; Forms &nbsp;·&nbsp; Dashboards</div>
+                                        </span>
+                                        <div class="acc-icon-wrap parallax-wrap">
+                                            <div class="acc-button-icon parallax-element">
+                                                <i class="fa fa-arrow-right"></i>
+                                            </div>
+                                        </div>
+                                    </dt>
+                                    <dd class="accordion-content">
+                                        <p class="dd-text">Build accessible web interfaces, forms, and dashboards when the project calls for them.</p>
+                                        <div class="ct-platform-tags">
+                                            <span>Accessibility</span><span>Web Forms</span><span>Dashboards</span>
+                                        </div>
+                                    </dd>
+
+                                    <dt>
+                                        <span class="link">
+                                            <div class="primary-font-title">DevOps &amp; Cloud Costs</div>
+                                            <div class="ct-channel-meta">CI/CD &nbsp;·&nbsp; Cloud Bill Reviews</div>
+                                        </span>
+                                        <div class="acc-icon-wrap parallax-wrap">
+                                            <div class="acc-button-icon parallax-element">
+                                                <i class="fa fa-arrow-right"></i>
+                                            </div>
+                                        </div>
+                                    </dt>
+                                    <dd class="accordion-content">
+                                        <p class="dd-text">Set up repeatable deployments, review cloud bills, and flag what can safely be turned off.</p>
+                                        <div class="ct-platform-tags">
+                                            <span>CI/CD</span><span>Docker</span><span>Cloud Costs</span><span>Monitoring</span>
+                                        </div>
+                                    </dd>
+
+                                    <dt>
+                                        <span class="link">
+                                            <div class="primary-font-title">Data &amp; Reporting</div>
+                                            <div class="ct-channel-meta">Pipelines &nbsp;·&nbsp; Self-Serve Reports</div>
+                                        </span>
+                                        <div class="acc-icon-wrap parallax-wrap">
+                                            <div class="acc-button-icon parallax-element">
+                                                <i class="fa fa-arrow-right"></i>
+                                            </div>
+                                        </div>
+                                    </dt>
+                                    <dd class="accordion-content">
+                                        <p class="dd-text">Bring scattered data into a reliable pipeline and produce reports staff can run themselves.</p>
+                                    </dd>
+
+                                    <dt>
+                                        <span class="link">
+                                            <div class="primary-font-title">Technical Advising</div>
+                                            <div class="ct-channel-meta">Tools &nbsp;·&nbsp; Vendors &nbsp;·&nbsp; Budget Fit</div>
+                                        </span>
+                                        <div class="acc-icon-wrap parallax-wrap">
+                                            <div class="acc-button-icon parallax-element">
+                                                <i class="fa fa-arrow-right"></i>
+                                            </div>
+                                        </div>
+                                    </dt>
+                                    <dd class="accordion-content">
+                                        <p class="dd-text">Compare tools and vendors against your budget, workflow, and ability to maintain them.</p>
+                                    </dd>
+
+                                    <dt>
+                                        <span class="link">
+                                            <div class="primary-font-title">Documentation &amp; Training</div>
+                                            <div class="ct-channel-meta">Walkthroughs &nbsp;·&nbsp; Plain-Language Guides</div>
+                                        </span>
+                                        <div class="acc-icon-wrap parallax-wrap">
+                                            <div class="acc-button-icon parallax-element">
+                                                <i class="fa fa-arrow-right"></i>
+                                            </div>
+                                        </div>
+                                    </dt>
+                                    <dd class="accordion-content">
+                                        <p class="dd-text">Give staff a walkthrough and a plain-language guide to operate, update, and troubleshoot the system.</p>
+                                    </dd>
+
+                                </dl>
+
+                            </div>
+                            <!--/Row -->
+
+
+                            <!-- Row: Who We Serve — Moving Titles -->
+                            <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
+
+                                <h2 class="big-title primary-font-title bp-center-title">Who We <span class="clr-primary">Serve</span></h2>
+
+                                <div class="title-moving-outer">
+                                    <h2 class="big-title title-moving-forward primary-font-title">Community Organizations &nbsp;·&nbsp; Nonprofits &nbsp;·&nbsp; Schools &amp; Education Programs &nbsp;·&nbsp;</h2>
+                                </div>
+
+                                <hr>
+
+                                <div class="title-moving-outer">
+                                    <h2 class="big-title title-moving-backward primary-font-title">Black- &amp; Minority-Owned Small Businesses &nbsp;·&nbsp; Social Workers &amp; Outreach Teams &nbsp;·&nbsp;</h2>
+                                </div>
+
+                            </div>
+                            <!--/Row -->
+
+
+                            <!-- Row: How It Works — Pinned -->
+                            <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
+                                <hr class="destroy">
+                                <hr class="destroy">
+
+                                <div class="pinned-section">
+                                    <div class="pinned-element left">
+                                        <h2 class="big-title primary-font-title no-margins">
+                                            <span class="has-mask-fill">How It</span><br>
+                                            <span class="has-mask-fill">Works</span>
+                                        </h2>
+                                    </div>
+
+                                    <div class="scrolling-element right">
+                                        <ol class="bp-steps">
+                                            <li>
+                                                <span class="ct-detail-label">01 / Free discovery call</span>
+                                                <p class="bp-copy">Show us the workflow and where it slows you down. We’ll identify the people who use it and what they need to do.</p>
+                                            </li>
+                                            <li>
+                                                <span class="ct-detail-label">02 / Scope &amp; tier match</span>
+                                                <p class="bp-copy">Agree on the deliverables, timeline, fee tier, and ongoing costs in writing.</p>
+                                            </li>
+                                            <li>
+                                                <span class="ct-detail-label">03 / Build together</span>
+                                                <p class="bp-copy">Review working pieces as they are built. The people using the system help decide what needs to change.</p>
+                                            </li>
+                                            <li>
+                                                <span class="ct-detail-label">04 / Handoff &amp; training</span>
+                                                <p class="bp-copy">Receive the code, account access, operating guide, and a walkthrough. Your team can maintain the work or bring in another engineer.</p>
+                                            </li>
+                                        </ol>
+                                    </div>
+                                </div>
+
+                                <hr class="destroy">
+                            </div>
+                            <!--/Row -->
+
+
+                            <!-- Row: Team -->
+                            <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
+
+                                <h2 class="big-title primary-font-title bp-center-title">The <span class="clr-primary">Team</span></h2>
+
+                                <ul class="bp-team">
+                                    <li class="bp-team-member">
+                                        <!-- Placeholder: swap for <img src="/images/blackberry-py/team-terry-brooks.webp" alt="Terry A. Brooks, Jr." width="600" height="600"> -->
+                                        <div class="bp-team-photo bp-team-photo-red" aria-hidden="true">TB</div>
+                                        <h3 class="bp-team-name primary-font-title">Terry A. Brooks, Jr.</h3>
+                                        <span class="ct-detail-label">Chief Social Technologist</span>
+                                        <!-- Placeholder bio -->
+                                        <p class="bp-copy bp-team-bio">Bio coming soon.</p>
                                     </li>
-                                    <li>
-                                        <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
-                                        <h3>Front-end development</h3>
-                                        <p>Build accessible web interfaces, forms, and dashboards when the project calls for them.</p>
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-server" aria-hidden="true"></i>
-                                        <h3>DevOps &amp; cloud costs</h3>
-                                        <p>Set up repeatable deployments, review cloud bills, and flag what can safely be turned off.</p>
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
-                                        <h3>Data &amp; reporting</h3>
-                                        <p>Bring scattered data into a reliable pipeline and produce reports staff can run themselves.</p>
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
-                                        <h3>Technical advising</h3>
-                                        <p>Compare tools and vendors against your budget, workflow, and ability to maintain them.</p>
-                                    </li>
-                                    <li>
-                                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-                                        <h3>Documentation &amp; training</h3>
-                                        <p>Give staff a walkthrough and a plain-language guide to operate, update, and troubleshoot the system.</p>
+                                    <li class="bp-team-member">
+                                        <!-- Placeholder: swap for <img src="/images/blackberry-py/team-lashawn-hardy.webp" alt="LaShawn Hardy" width="600" height="600"> -->
+                                        <div class="bp-team-photo bp-team-photo-green" aria-hidden="true">LH</div>
+                                        <h3 class="bp-team-name primary-font-title">LaShawn Hardy</h3>
+                                        <span class="ct-detail-label">VP of Engagement &amp; Operations</span>
+                                        <!-- Placeholder bio -->
+                                        <p class="bp-copy bp-team-bio">Bio coming soon.</p>
                                     </li>
                                 </ul>
+
                             </div>
                             <!--/Row -->
 
 
-                            <!-- Row: Who We Serve -->
-                            <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
-                                <div class="bp-split">
-                                    <div class="bp-split-main">
-                                        <p class="bp-label bp-label-green">04 / Who we serve</p>
-                                        <h2 class="bp-display">Built for the people doing the work.</h2>
-                                    </div>
-                                    <ul class="bp-audience">
-                                        <li>Community organizations</li>
-                                        <li>Nonprofits</li>
-                                        <li>Schools &amp; education programs</li>
-                                        <li>Black- and minority-owned small businesses</li>
-                                        <li>Social workers &amp; outreach teams</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <!--/Row -->
-
-
-                            <!-- Row: How It Works -->
-                            <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
-                                <p class="bp-label bp-label-green">05 / How it works</p>
-                                <h2 class="bp-display">From first call to handoff.</h2>
-
-                                <ol class="bp-steps">
-                                    <li>
-                                        <span class="bp-step-num">01</span>
-                                        <h3>Free discovery call</h3>
-                                        <p>Show us the workflow and where it slows you down. We’ll identify the people who use it and what they need to do.</p>
-                                    </li>
-                                    <li>
-                                        <span class="bp-step-num">02</span>
-                                        <h3>Scope &amp; tier match</h3>
-                                        <p>Agree on the deliverables, timeline, fee tier, and ongoing costs in writing.</p>
-                                    </li>
-                                    <li>
-                                        <span class="bp-step-num">03</span>
-                                        <h3>Build together</h3>
-                                        <p>Review working pieces as they are built. The people using the system help decide what needs to change.</p>
-                                    </li>
-                                    <li>
-                                        <span class="bp-step-num">04</span>
-                                        <h3>Handoff &amp; training</h3>
-                                        <p>Receive the code, account access, operating guide, and a walkthrough. Your team can maintain the work or bring in another engineer.</p>
-                                    </li>
-                                </ol>
-                            </div>
-                            <!--/Row -->
-
-
-                            <!-- Row: Slogan + Discovery Call Form -->
+                            <!-- Row: Discovery Call Form -->
                             <div id="discovery-call" class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
-                                <div class="bp-cta">
-                                    <div class="bp-cta-copy">
-                                        <img class="bp-cta-mark" src="/images/blackberry-py/mark.webp" width="1024" height="1024" alt="" loading="lazy">
-                                        <h2 class="bp-display">Everybody should get a piece of the Py.</h2>
-                                        <p class="bp-body">Cost shouldn’t decide who gets access to useful technology. Our sliding scale puts software development and technical advice within reach for more organizations.</p>
-                                    </div>
 
-                                    <form class="bp-form" action="https://formgrid-api.brooksjr.com/api/f/gvm1okwq" method="POST">
-                                        <h3 class="bp-form-title">Book a free discovery call</h3>
-                                        <input type="hidden" name="source" value="blackberry-py">
-                                        <div class="bp-form-field">
-                                            <label for="bp-name">Name</label>
-                                            <input id="bp-name" type="text" name="name" autocomplete="name" maxlength="120" required>
-                                        </div>
-                                        <div class="bp-form-field">
-                                            <label for="bp-email">Email</label>
-                                            <input id="bp-email" type="email" name="email" autocomplete="email" maxlength="254" required>
-                                        </div>
-                                        <div class="bp-form-field">
-                                            <label for="bp-org">Organization</label>
-                                            <input id="bp-org" type="text" name="organization" autocomplete="organization" maxlength="160">
-                                        </div>
-                                        <div class="bp-form-field">
-                                            <label for="bp-tier">Which tier sounds closest?</label>
-                                            <select id="bp-tier" name="tier">
-                                                <option value="Not sure">Not sure yet</option>
-                                                <option value="Community">Community</option>
-                                                <option value="Nonprofit">Nonprofit</option>
-                                                <option value="Small Business / Social Enterprise">Small Business / Social Enterprise</option>
-                                                <option value="Standard">Standard</option>
-                                            </select>
-                                        </div>
-                                        <div class="bp-form-field bp-form-field-full">
-                                            <label for="bp-message">What slows your team down?</label>
-                                            <textarea id="bp-message" name="message" rows="5" maxlength="5000" required></textarea>
-                                        </div>
-                                        <!-- Honeypot: hidden from people, rejected by Formgrid if filled in -->
-                                        <div class="bp-form-hp" aria-hidden="true">
-                                            <label for="bp-hp">Leave this field empty</label>
-                                            <input id="bp-hp" type="text" name="honeypot" tabindex="-1" autocomplete="off">
-                                        </div>
-                                        <div class="bp-form-field-full">
-                                            <button type="submit" class="bp-button">
-                                                <span>Book a free discovery call</span>
-                                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                                            </button>
-                                        </div>
-                                    </form>
+                                <h2 class="big-title primary-font-title ct-form-title">Book a <span class="clr-primary">Discovery Call</span></h2>
+
+                                <form class="ct-form" action="https://formgrid-api.brooksjr.com/api/f/gvm1okwq" method="POST">
+                                    <input type="hidden" name="source" value="blackberry-py">
+                                    <div class="ct-form-field">
+                                        <label for="bp-name">Name</label>
+                                        <input id="bp-name" type="text" name="name" autocomplete="name" maxlength="120" required>
+                                    </div>
+                                    <div class="ct-form-field">
+                                        <label for="bp-email">Email</label>
+                                        <input id="bp-email" type="email" name="email" autocomplete="email" maxlength="254" required>
+                                    </div>
+                                    <div class="ct-form-field">
+                                        <label for="bp-org">Organization</label>
+                                        <input id="bp-org" type="text" name="organization" autocomplete="organization" maxlength="160">
+                                    </div>
+                                    <div class="ct-form-field">
+                                        <label for="bp-tier">Closest fee tier</label>
+                                        <select id="bp-tier" name="tier">
+                                            <option value="Not sure">Not sure yet</option>
+                                            <option value="Community">Community</option>
+                                            <option value="Nonprofit">Nonprofit</option>
+                                            <option value="Small Business / Social Enterprise">Small Business / Social Enterprise</option>
+                                            <option value="Standard">Standard</option>
+                                        </select>
+                                    </div>
+                                    <div class="ct-form-field ct-form-field-full">
+                                        <label for="bp-message">What slows your team down?</label>
+                                        <textarea id="bp-message" name="message" rows="6" maxlength="5000" required></textarea>
+                                    </div>
+                                    <!-- Honeypot: hidden from people, rejected by Formgrid if filled in -->
+                                    <div class="ct-form-hp" aria-hidden="true">
+                                        <label for="bp-hp">Leave this field empty</label>
+                                        <input id="bp-hp" type="text" name="honeypot" tabindex="-1" autocomplete="off">
+                                    </div>
+                                    <div class="ct-form-actions ct-form-field-full">
+                                        <button type="submit" class="ct-cta-link">
+                                            <i class="fa-solid fa-paper-plane"></i>
+                                            <span>Book a Free Call</span>
+                                        </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                            <!--/Row -->
+
+
+                            <!-- Row: Slogan + Company Address -->
+                            <div class="content-row row_padding_top row_padding_bottom dark-section change-header-color" data-bgcolor="#151917">
+
+                                <div class="title-moving-outer">
+                                    <h2 class="big-title title-moving-forward primary-font-title">Everybody should get a piece of the Py &nbsp;·&nbsp;</h2>
                                 </div>
+
+                                <hr>
+
+                                <div class="bp-visit">
+                                    <span class="ct-detail-label">Company address</span>
+                                    <address class="bp-address primary-font-title">271 W. Short St Ste 410 #3270<br>Lexington, KY 40507</address>
+                                </div>
+
                             </div>
                             <!--/Row -->
 

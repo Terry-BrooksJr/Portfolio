@@ -113,8 +113,10 @@ Function CustomFunction - Template
     // Formgrid redirects here with ?sent=1 after a successful submit. That is always
     // a full page load, and the page opens on the hero, far above the form, so the
     // confirmation is a toast. Removing the param keeps a reload from showing it again.
+    // The Blackberry Py discovery-call form uses the same flow with its own message.
     const contactParams = new URLSearchParams(window.location.search);
-    if (contactParams.get('sent') === '1' && document.querySelector('.contact-page')) {
+    const formPage = document.querySelector('.contact-page, .bp-page');
+    if (contactParams.get('sent') === '1' && formPage) {
       contactParams.delete('sent');
       const contactQuery = contactParams.toString();
       history.replaceState(null, '', window.location.pathname + (contactQuery ? `?${contactQuery}` : '') + window.location.hash);
@@ -122,7 +124,9 @@ Function CustomFunction - Template
       toast.className = 'ct-form-toast';
       toast.setAttribute('role', 'status');
       const toastText = document.createElement('span');
-      toastText.textContent = 'Message sent. I\'ll get back to you soon.';
+      toastText.textContent = formPage.classList.contains('bp-page')
+        ? 'Request sent. We\'ll reach out to schedule your discovery call.'
+        : 'Message sent. I\'ll get back to you soon.';
       const toastClose = document.createElement('button');
       toastClose.type = 'button';
       toastClose.className = 'ct-form-toast-close';
