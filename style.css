@@ -3459,6 +3459,28 @@ nav, nav.open {
   color: var(--paf-black);
 }
 
+/* Accordion toggle: js/scripts.js wraps each row's arrow circle (.acc-button-icon,
+   inside .acc-icon-wrap) in a <button> so the accordions work from the keyboard.
+   Reset so it looks exactly like the bare circle; the focus ring is the only
+   visible addition. */
+.accordion dt .acc-toggle {
+  display: block;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.accordion dt .acc-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
 /* --------------------------------------------------
    Compact header on scroll (tablet and desktop)
    js/scripts.js adds body.header-scrolled. Phones always
