@@ -3712,6 +3712,8 @@ nav, nav.open {
     align-items: center;
     justify-content: center;
     width: 100%;
+    /* auto, or an <img>'s height attribute would win over aspect-ratio */
+    height: auto;
     aspect-ratio: 1 / 1;
     max-width: 360px;
     margin-bottom: 1.75rem;
