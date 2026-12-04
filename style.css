@@ -3877,6 +3877,13 @@ nav, nav.open {
     width: 100%;
 }
 
+/* shortcodes.css fixes every input/textarea at height: 50px, which overrides rows="5" */
+.bp-page .bp-form textarea {
+    height: auto;
+    min-height: 10rem;
+    resize: vertical;
+}
+
 .bp-page .bp-form input:focus-visible,
 .bp-page .bp-form select:focus-visible,
 .bp-page .bp-form textarea:focus-visible,
