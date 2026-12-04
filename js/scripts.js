@@ -153,6 +153,42 @@ Function CustomFunction - Template
       });
     }
 
+    // "On this page" links on the legal pages. A plain #hash jump fires popstate, which
+    // the theme's AJAX router (common.js) treats as navigation and reloads the page, and
+    // smooth-scrollbar ignores native anchor jumps anyway. So scroll here, without
+    // touching the URL, then move focus to the heading for keyboard and screen readers.
+    if (!window._legalTocInit) {
+      window._legalTocInit = true;
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('.legal-doc a[href^="#"]');
+        if (!link) return;
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        e.preventDefault();
+        const header = document.querySelector('#header-container');
+        const offset = (header ? header.offsetHeight : 0) + 24;
+        const scrollArea = document.querySelector('#content-scroll');
+        const scrollbar = window.Scrollbar && scrollArea && Scrollbar.get(scrollArea);
+        if (scrollbar) {
+          scrollbar.scrollIntoView(target, { offsetTop: offset });
+        } else {
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+        }
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+      // Opening or closing the table of contents changes the page height, which
+      // smooth-scrollbar and ScrollTrigger only measure on resize. toggle doesn't
+      // bubble, hence the capture-phase listener.
+      document.addEventListener('toggle', (e) => {
+        if (!e.target.matches('.legal-toc')) return;
+        const scrollArea = document.querySelector('#content-scroll');
+        const scrollbar = window.Scrollbar && scrollArea && Scrollbar.get(scrollArea);
+        if (scrollbar) scrollbar.update();
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }, true);
+    }
+
     /*--------------------------------------------------
     Project Modal Controller
     ---------------------------------------------------
