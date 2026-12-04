@@ -22,6 +22,7 @@
     'portfolio.html':   'portfolio',
     'cv.html':          'resume',
     'contact.html':     'contact',
+    'blackberry-py.html': 'blackberry-py',
     'coming-soon.html': 'coming-soon'
   };
 
