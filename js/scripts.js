@@ -113,8 +113,10 @@ Function CustomFunction - Template
     // Formgrid redirects here with ?sent=1 after a successful submit. That is always
     // a full page load, and the page opens on the hero, far above the form, so the
     // confirmation is a toast. Removing the param keeps a reload from showing it again.
+    // The Blackberry Py discovery-call form uses the same flow with its own message.
     const contactParams = new URLSearchParams(window.location.search);
-    if (contactParams.get('sent') === '1' && document.querySelector('.contact-page')) {
+    const formPage = document.querySelector('.contact-page, .bp-page');
+    if (contactParams.get('sent') === '1' && formPage) {
       contactParams.delete('sent');
       const contactQuery = contactParams.toString();
       history.replaceState(null, '', window.location.pathname + (contactQuery ? `?${contactQuery}` : '') + window.location.hash);
@@ -122,7 +124,9 @@ Function CustomFunction - Template
       toast.className = 'ct-form-toast';
       toast.setAttribute('role', 'status');
       const toastText = document.createElement('span');
-      toastText.textContent = 'Message sent. I\'ll get back to you soon.';
+      toastText.textContent = formPage.classList.contains('bp-page')
+        ? 'Request sent. We\'ll reach out to schedule your discovery call.'
+        : 'Message sent. I\'ll get back to you soon.';
       const toastClose = document.createElement('button');
       toastClose.type = 'button';
       toastClose.className = 'ct-form-toast-close';
@@ -147,6 +151,95 @@ Function CustomFunction - Template
         const submitButton = document.querySelector('.ct-form button[type="submit"]');
         if (submitButton) submitButton.disabled = false;
       });
+    }
+
+    // "On this page" links on the legal pages. A plain #hash jump fires popstate, which
+    // the theme's AJAX router (common.js) treats as navigation and reloads the page, and
+    // smooth-scrollbar ignores native anchor jumps anyway. So scroll here, without
+    // touching the URL, then move focus to the heading for keyboard and screen readers.
+    if (!window._legalTocInit) {
+      window._legalTocInit = true;
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('.legal-doc a[href^="#"]');
+        if (!link) return;
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        e.preventDefault();
+        const header = document.querySelector('#header-container');
+        const offset = (header ? header.offsetHeight : 0) + 24;
+        const scrollArea = document.querySelector('#content-scroll');
+        const scrollbar = window.Scrollbar && scrollArea && Scrollbar.get(scrollArea);
+        if (scrollbar) {
+          scrollbar.scrollIntoView(target, { offsetTop: offset });
+        } else {
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+        }
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+      // Opening or closing the table of contents changes the page height, which
+      // smooth-scrollbar and ScrollTrigger only measure on resize. toggle doesn't
+      // bubble, hence the capture-phase listener.
+      document.addEventListener('toggle', (e) => {
+        if (!e.target.matches('.legal-toc')) return;
+        const scrollArea = document.querySelector('#content-scroll');
+        const scrollbar = window.Scrollbar && scrollArea && Scrollbar.get(scrollArea);
+        if (scrollbar) scrollbar.update();
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }, true);
+    }
+
+    // Keyboard and screen-reader support for the theme's accordions (dl.accordion).
+    // common.js hides every panel and opens one only on a click on its <dt>, which
+    // can't take focus, so keyboard users couldn't open any of them. Each row's arrow
+    // circle gets wrapped in a real <button>: it's focusable, Enter/Space activate
+    // it, and its click bubbles up to the <dt>, so the theme's own handler still
+    // does the opening. The title is left alone because the site's CSS targets it
+    // with "dt > span.link"; the button takes its accessible name from it instead.
+    // The button goes inside .acc-icon-wrap (not around it) so the row's flex
+    // layout is unchanged, and it takes over the circle's parallax-element class
+    // because the theme's hover effect moves .parallax-element and resets the
+    // wrap's direct children, which is now the button.
+    document.querySelectorAll('dl.accordion > dt').forEach((dt) => {
+      const circle = dt.querySelector(':scope > .acc-icon-wrap > .acc-button-icon');
+      const title = dt.querySelector(':scope > .link');
+      const panel = dt.nextElementSibling;
+      if (!circle || !title || !panel || panel.tagName !== 'DD') return; // or already done
+      window._accordionSeq = (window._accordionSeq || 0) + 1;
+      title.id = title.id || `acc-title-${window._accordionSeq}`;
+      panel.id = panel.id || `acc-panel-${window._accordionSeq}`;
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'acc-toggle parallax-element';
+      toggle.setAttribute('aria-labelledby', title.id);
+      toggle.setAttribute('aria-controls', panel.id);
+      toggle.setAttribute('aria-expanded', String(dt.classList.contains('accordion-active')));
+      circle.classList.remove('parallax-element');
+      circle.replaceWith(toggle);
+      toggle.appendChild(circle);
+    });
+
+    if (!window._accordionA11yInit) {
+      window._accordionA11yInit = true;
+      // The theme's handlers are bound on the <dl>, below document, so they have
+      // already run and the accordion-active classes are final by the time this does.
+      document.addEventListener('click', (e) => {
+        const dl = e.target.closest('dl.accordion');
+        if (!dl) return;
+        dl.querySelectorAll(':scope > dt').forEach((dt) => {
+          const toggle = dt.querySelector('.acc-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', String(dt.classList.contains('accordion-active')));
+        });
+      });
+      // On desktop, smooth-scrollbar also treats Space as "scroll down", so pressing
+      // it on a toggle opened the panel and jumped the page ~200px. Handle Space here
+      // (capture phase, before smooth-scrollbar) and click the toggle ourselves.
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== ' ' || !e.target.matches('.acc-toggle')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.target.click();
+      }, true);
     }
 
     /*--------------------------------------------------
