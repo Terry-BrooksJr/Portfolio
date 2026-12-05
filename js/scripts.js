@@ -189,6 +189,59 @@ Function CustomFunction - Template
       }, true);
     }
 
+    // Keyboard and screen-reader support for the theme's accordions (dl.accordion).
+    // common.js hides every panel and opens one only on a click on its <dt>, which
+    // can't take focus, so keyboard users couldn't open any of them. Each row's arrow
+    // circle gets wrapped in a real <button>: it's focusable, Enter/Space activate
+    // it, and its click bubbles up to the <dt>, so the theme's own handler still
+    // does the opening. The title is left alone because the site's CSS targets it
+    // with "dt > span.link"; the button takes its accessible name from it instead.
+    // The button goes inside .acc-icon-wrap (not around it) so the row's flex
+    // layout is unchanged, and it takes over the circle's parallax-element class
+    // because the theme's hover effect moves .parallax-element and resets the
+    // wrap's direct children, which is now the button.
+    document.querySelectorAll('dl.accordion > dt').forEach((dt) => {
+      const circle = dt.querySelector(':scope > .acc-icon-wrap > .acc-button-icon');
+      const title = dt.querySelector(':scope > .link');
+      const panel = dt.nextElementSibling;
+      if (!circle || !title || !panel || panel.tagName !== 'DD') return; // or already done
+      window._accordionSeq = (window._accordionSeq || 0) + 1;
+      title.id = title.id || `acc-title-${window._accordionSeq}`;
+      panel.id = panel.id || `acc-panel-${window._accordionSeq}`;
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'acc-toggle parallax-element';
+      toggle.setAttribute('aria-labelledby', title.id);
+      toggle.setAttribute('aria-controls', panel.id);
+      toggle.setAttribute('aria-expanded', String(dt.classList.contains('accordion-active')));
+      circle.classList.remove('parallax-element');
+      circle.replaceWith(toggle);
+      toggle.appendChild(circle);
+    });
+
+    if (!window._accordionA11yInit) {
+      window._accordionA11yInit = true;
+      // The theme's handlers are bound on the <dl>, below document, so they have
+      // already run and the accordion-active classes are final by the time this does.
+      document.addEventListener('click', (e) => {
+        const dl = e.target.closest('dl.accordion');
+        if (!dl) return;
+        dl.querySelectorAll(':scope > dt').forEach((dt) => {
+          const toggle = dt.querySelector('.acc-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', String(dt.classList.contains('accordion-active')));
+        });
+      });
+      // On desktop, smooth-scrollbar also treats Space as "scroll down", so pressing
+      // it on a toggle opened the panel and jumped the page ~200px. Handle Space here
+      // (capture phase, before smooth-scrollbar) and click the toggle ourselves.
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== ' ' || !e.target.matches('.acc-toggle')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.target.click();
+      }, true);
+    }
+
     /*--------------------------------------------------
     Project Modal Controller
     ---------------------------------------------------
