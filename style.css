@@ -3841,6 +3841,10 @@ p.bp-copy.bp-team-bio {
     line-height: 1.75;
     color: rgba(240, 235, 216, 0.86);
     text-align: left;
+    /* The theme turns off text selection on html, body (top of this file).
+       Policy text and contact details need to be copyable. */
+    -webkit-user-select: text;
+    user-select: text;
     overflow-wrap: break-word;
 }
 
