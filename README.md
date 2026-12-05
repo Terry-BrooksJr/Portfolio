@@ -39,7 +39,7 @@ Personal portfolio site for Terry A. Brooks, Jr. — highlighting Backend Engine
 - Font Awesome (Kit `58e27c88da`)
 
 **Analytics**
-- Google Analytics 4 (`G-9XZFBW28ZT`)
+- Google Analytics 4 (`G-WM5HCQSRLC`)
 
 ---
 

@@ -2856,7 +2856,9 @@ nav, nav.open {
 }
 .ct-form-actions {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
 }
 .ct-form-actions .ct-cta-link {
     cursor: pointer;
@@ -2864,6 +2866,25 @@ nav, nav.open {
 .ct-form-actions .ct-cta-link:disabled {
     opacity: 0.6;
     cursor: wait;
+}
+/* Terms notice right under the submit button. Its links open in a new tab
+   so following one doesn't throw away what the visitor has typed. */
+.ct-form-legal {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    text-align: center;
+    color: rgba(240, 235, 216, 0.7);
+}
+.ct-form-legal a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.ct-form-legal a:hover,
+.ct-form-legal a:focus-visible {
+    color: var(--ct-gold);
 }
 /* Appended to <body>: fixed positioning fails inside the smooth scroller's transform */
 .ct-form-toast {
@@ -3726,6 +3747,9 @@ nav, nav.open {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(2rem, 5vw, 5rem);
+    /* Width of each card's photo-and-bio column. One value, so the bio
+       always lines up with the photo above it. */
+    --bp-team-col: 360px;
 }
 .bp-page .bp-team-photo {
     /* Placeholder until headshots arrive: initials on a brand colour.
@@ -3737,7 +3761,7 @@ nav, nav.open {
     /* auto, or an <img>'s height attribute would win over aspect-ratio */
     height: auto;
     aspect-ratio: 1 / 1;
-    max-width: 360px;
+    max-width: var(--bp-team-col);
     margin-bottom: 1.75rem;
     font-family: 'Space Grotesk', 'Syne', sans-serif;
     font-size: clamp(3rem, 8vw, 6rem);
@@ -3753,10 +3777,13 @@ nav, nav.open {
     margin: 0 0 0.5rem;
 }
 .bp-page .bp-team-bio {
+    /* A cap, not a % of the card: on a wide card the bio is as wide as the
+       photo (about 42 characters a line), and on a phone, where the card is
+       narrower than the cap, it uses the card's full width. */
+    max-width: var(--bp-team-col);
     margin-top: 1rem;
     opacity: 0.7;
 }
-
 /* ── Discovery-call form: extra fields the contact form lacks ── */
 .bp-page .ct-form-field select {
     display: block;
@@ -3837,6 +3864,10 @@ nav, nav.open {
     line-height: 1.75;
     color: rgba(240, 235, 216, 0.86);
     text-align: left;
+    /* The theme turns off text selection on html, body (top of this file).
+       Policy text and contact details need to be copyable. */
+    -webkit-user-select: text;
+    user-select: text;
     overflow-wrap: break-word;
 }
 
